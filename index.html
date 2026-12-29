@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Turn screenshots into shareable images with custom backgrounds and frames."
+    />
+    <title>
+      SnapBeautify · Turn screenshots into shareable images with custom backgrounds and frames.
+    </title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body class="snapbeautify">
+    <header>
+      <nav>
+        <a class="brand" href="./">
+          <img src="logo.svg" width="36" height="36" alt="" />
+          SnapBeautify
+        </a>
+        <span class="grow"></span>
+        <details>
+          <summary>
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-grid-2x2"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v18" />
+              <path d="M3 12h18" />
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+            </svg>
+            More tools
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-chevron-down"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <section>
+            <a href="https://ayzonsmoke.github.io/pastefix/">
+              PasteFix
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+            <a href="https://ayzonsmoke.github.io/jsonlens/">
+              JSONLens
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+          </section>
+        </details>
+        <a
+          class="git"
+          href="https://github.com/ayzonsmoke/snapbeautify"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-star"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"
+            />
+          </svg>
+          GitHub
+        </a>
+        <button id="theme" aria-label="Switch theme">
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-moon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+            />
+          </svg>
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-sun"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="row heading">
+        <h1>Screenshot studio</h1>
+        <span class="grow"></span>
+        <input hidden type="file" id="file" accept="image/png,image/jpeg,image/webp,image/avif" />
+        <button class="outline" id="open">
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-image-plus"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M16 5h6" />
+            <path d="M19 2v6" />
+            <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            <circle cx="9" cy="9" r="2" />
+          </svg>
+          Add image
+        </button>
+        <button class="outline" id="copy">
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-copy"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </svg>
+          Copy
+        </button>
+        <button class="primary" id="export">
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-download"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 15V3" />
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="m7 10 5 5 5-5" />
+          </svg>
+          Export PNG
+        </button>
+      </div>
+      <div class="studio">
+        <div class="stage card">
+          <div class="bar">
+            <span class="row" id="label">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-image"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                <circle cx="9" cy="9" r="2" />
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+              </svg>
+              <span id="filename">Example image</span>
+            </span>
+            <span class="grow"></span>
+            <button id="demo">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-rotate-ccw"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              Load example
+            </button>
+          </div>
+          <div class="board"><canvas aria-label="Screenshot preview"></canvas></div>
+          <div class="bar bottom">
+            <span>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-maximize-2"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M15 3h6v6" />
+                <path d="m21 3-7 7" />
+                <path d="m3 21 7-7" />
+                <path d="M9 21H3v-6" />
+              </svg>
+              <b id="dims"></b>
+            </span>
+            <span class="grow"></span>
+            <span>
+              Drop an image or paste with
+              <kbd>Ctrl / ⌘ V</kbd>
+            </span>
+          </div>
+        </div>
+        <aside class="card">
+          <div class="row">
+            <h2>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-palette"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"
+                />
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+              </svg>
+              Background
+            </h2>
+            <span class="grow"></span>
+            <button id="reset">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-rotate-ccw"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              Reset
+            </button>
+          </div>
+          <div id="palette"></div>
+          <div class="row solid">
+            <label>
+              Custom
+              <input type="color" value="#f3ac7d" aria-label="Solid color" />
+            </label>
+            <label>
+              <input type="checkbox" id="transparent" />
+              Transparent
+            </label>
+          </div>
+          <hr />
+          <h2>
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-proportions"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="M12 9v11" />
+              <path d="M2 9h13a2 2 0 0 1 2 2v9" />
+            </svg>
+            Layout
+          </h2>
+          <div id="ratios"></div>
+          <div id="sliders"></div>
+          <label class="row frame">
+            <input type="checkbox" id="frame" checked />
+            Browser frame
+          </label>
+          <hr />
+          <div class="row">
+            <h2>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-file-image"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                />
+                <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                <circle cx="10" cy="12" r="2" />
+                <path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22" />
+              </svg>
+              Export
+            </h2>
+            <span class="grow"></span>
+            <select aria-label="Image format" id="type">
+              <option>PNG</option>
+              <option>JPEG</option>
+              <option>WebP</option>
+            </select>
+            <select aria-label="Export scale" id="scale">
+              <option value="1">1×</option>
+              <option value="2">2×</option>
+              <option value="3">3×</option>
+            </select>
+          </div>
+        </aside>
+      </div>
+      <footer>
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-lock-keyhole"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="16" r="1" />
+          <rect x="3" y="10" width="18" height="12" rx="2" />
+          <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+        </svg>
+        Processed on your device
+        <span>·</span>
+        No uploads or tracking
+      </footer>
+    </main>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
